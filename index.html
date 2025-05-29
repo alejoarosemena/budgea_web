@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgea - Tu Asistente Inteligente de Gastos</title>
+    <meta name="description" content="Registra tus gastos automáticamente con IA. Audio, texto o fotos - Budgea lo hace fácil y rápido.">
+    <link rel="icon" type="image/png" href="images/appstore_icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/appstore_icon.png" alt="Budgea Logo" class="logo-image">
+                <span class="logo-text">Budgea</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#features" data-lang-key="nav.features">Funcionalidades</a>
+                <a href="#how-it-works" data-lang-key="nav.how-it-works">Cómo Funciona</a>
+                <a href="#future" data-lang-key="nav.future">Futuro</a>
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-lang-key="hero.title">
+                    Registra tus gastos con <span class="highlight">Inteligencia Artificial</span>
+                </h1>
+                <p class="hero-description" data-lang-key="hero.description">
+                    Solo habla, escribe o toma una foto de tu recibo. Budgea automáticamente categoriza y registra tus gastos usando IA avanzada.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-primary" data-lang-key="hero.download">
+                        <span class="material-icons">get_app</span>
+                        Descargar App
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-showcase">
+                    <div class="phone-slider">
+                        <div class="phone-mockup active">
+                            <img src="images/record_screen.png" alt="Pantalla de Registro Budgea" class="phone-screen-img">
+                        </div>
+                        <div class="phone-mockup">
+                            <img src="images/expenses_screen.png" alt="Pantalla de Gastos Budgea" class="phone-screen-img">
+                        </div>
+                    </div>
+                    <div class="phone-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="features.title">Funcionalidades Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-icons">mic</span>
+                    </div>
+                    <h3 data-lang-key="features.audio.title">Registro por Audio</h3>
+                    <p data-lang-key="features.audio.description">
+                        Graba tu voz y automáticamente extraemos el monto, categoría y descripción usando OpenAI Whisper.
+                    </p>
+                    <div class="feature-demo">
+                        <div class="demo-text">"Compré café por $5.50 en Starbucks"</div>
+                        <div class="demo-arrow">→</div>
+                        <div class="demo-result">
+                            <div>💰 $5.50</div>
+                            <div>🏪 Alimentos</div>
+                            <div>☕ Café</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-icons">chat</span>
+                    </div>
+                    <h3 data-lang-key="features.text.title">Registro por Texto</h3>
+                    <p data-lang-key="features.text.description">
+                        Escribe naturalmente como en un chat. Nuestro GPT-4 entiende y categoriza automáticamente.
+                    </p>
+                    <div class="feature-demo">
+                        <div class="demo-text">"Pagué $25 de gasolina"</div>
+                        <div class="demo-arrow">→</div>
+                        <div class="demo-result">
+                            <div>💰 $25.00</div>
+                            <div>🚗 Transporte</div>
+                            <div>⛽ Gasolina</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-icons">camera_alt</span>
+                    </div>
+                    <h3 data-lang-key="features.photo.title">Registro por Recibo</h3>
+                    <p data-lang-key="features.photo.description">
+                        Toma una foto de tu recibo y automáticamente extraemos todos los datos usando OpenAI Vision.
+                    </p>
+                    <div class="feature-demo">
+                        <div class="demo-text">📷 Foto del recibo</div>
+                        <div class="demo-arrow">→</div>
+                        <div class="demo-result">
+                            <div>💰 $45.60</div>
+                            <div>🛒 Compras</div>
+                            <div>🥗 Supermercado</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="how-it-works.title">¿Cómo Funciona?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-lang-key="how-it-works.step1.title">Elige tu método</h3>
+                        <p data-lang-key="how-it-works.step1.description">Habla, escribe o toma una foto de tu gasto</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-lang-key="how-it-works.step2.title">IA procesa automáticamente</h3>
+                        <p data-lang-key="how-it-works.step2.description">Nuestra IA extrae monto, categoría y detalles</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-lang-key="how-it-works.step3.title">Confirma y guarda</h3>
+                        <p data-lang-key="how-it-works.step3.description">Revisa los datos y guarda tu gasto en segundos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="testimonials.title">Lo Que Dicen Nuestros Usuarios</h2>
+            <div class="testimonials-content">
+                <div class="testimonials-image">
+                    <img src="images/people.webp" alt="Usuarios felices de Budgea" class="people-image">
+                </div>
+                <div class="testimonials-text">
+                    <div class="testimonial">
+                        <div class="quote-icon">"</div>
+                        <p data-lang-key="testimonials.quote1">
+                            "Budgea ha revolucionado la forma en que manejo mis gastos. Solo hablo y todo se registra automáticamente. ¡Increíble!"
+                        </p>
+                        <div class="testimonial-author">
+                            <strong>María González</strong>
+                            <span data-lang-key="testimonials.role1">Emprendedora</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Features Section -->
+    <section id="future" class="future">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="future.title">Próximamente</h2>
+            <div class="future-grid">
+                <div class="future-card">
+                    <div class="future-icon">
+                        <span class="material-icons">trending_up</span>
+                    </div>
+                    <h3 data-lang-key="future.projections.title">Proyecciones Inteligentes</h3>
+                    <p data-lang-key="future.projections.description">
+                        Predicciones automáticas de tus gastos futuros basadas en tu historial y patrones de consumo.
+                    </p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">
+                        <span class="material-icons">savings</span>
+                    </div>
+                    <h3 data-lang-key="future.savings.title">Recomendaciones de Ahorro</h3>
+                    <p data-lang-key="future.savings.description">
+                        IA personalizada que te ayuda a optimizar tus gastos y alcanzar tus metas financieras.
+                    </p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">
+                        <span class="material-icons">flag</span>
+                    </div>
+                    <h3 data-lang-key="future.goals.title">Metas Personalizadas</h3>
+                    <p data-lang-key="future.goals.description">
+                        Define objetivos financieros y recibe estrategias personalizadas para alcanzarlos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 data-lang-key="cta.title">¿Listo para revolucionar tus finanzas?</h2>
+            <p data-lang-key="cta.description">
+                Únete a miles de usuarios que ya controlan sus gastos de forma inteligente
+            </p>
+            <div class="cta-buttons">
+                <button class="btn-primary large" data-lang-key="cta.download">
+                    <span class="material-icons">get_app</span>
+                    Descargar Gratis
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="material-icons">account_balance_wallet</span>
+                    <span>Budgea</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" data-lang-key="footer.privacy">Privacidad</a>
+                    <a href="#" data-lang-key="footer.terms">Términos</a>
+                    <a href="#" data-lang-key="footer.contact">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-lang-key="footer.copyright">© 2024 Budgea. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
