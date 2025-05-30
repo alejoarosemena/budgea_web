@@ -40,7 +40,18 @@ const translations = {
         'footer.privacy': 'Privacidad',
         'footer.terms': 'Términos',
         'footer.contact': 'Contacto',
-        'footer.copyright': '© 2024 Budgea. Todos los derechos reservados.'
+        'footer.copyright': '© 2024 Budgea. Todos los derechos reservados.',
+        'contact.title': 'Contacto',
+        'contact.description': '¿Tienes alguna pregunta o comentario? Nos encantaría escucharte.',
+        'contact.name': 'Nombre completo',
+        'contact.email': 'Correo electrónico',
+        'contact.phone': 'Número de celular',
+        'contact.message': 'Mensaje',
+        'contact.placeholder': '¿En qué podemos ayudarte?',
+        'contact.cancel': 'Cancelar',
+        'contact.send': 'Enviar Mensaje',
+        'contact.success.title': '¡Mensaje enviado!',
+        'contact.success.message': 'Gracias por contactarnos. Te responderemos lo antes posible.'
     },
     en: {
         'nav.features': 'Features',
@@ -82,7 +93,18 @@ const translations = {
         'footer.privacy': 'Privacy',
         'footer.terms': 'Terms',
         'footer.contact': 'Contact',
-        'footer.copyright': '© 2024 Budgea. All rights reserved.'
+        'footer.copyright': '© 2024 Budgea. All rights reserved.',
+        'contact.title': 'Contact',
+        'contact.description': 'Do you have any questions or comments? We\'d love to hear from you.',
+        'contact.name': 'Full name',
+        'contact.email': 'Email address',
+        'contact.phone': 'Phone number',
+        'contact.message': 'Message',
+        'contact.placeholder': 'How can we help you?',
+        'contact.cancel': 'Cancel',
+        'contact.send': 'Send Message',
+        'contact.success.title': 'Message sent!',
+        'contact.success.message': 'Thank you for contacting us. We will get back to you as soon as possible.'
     }
 };
 
@@ -100,6 +122,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeSmoothScrolling();
     initializeNavbarScroll();
     initializePhoneSlider();
+    initializeContactModal();
 });
 
 // Language switching functionality
@@ -351,5 +374,121 @@ function initializePhoneSlider() {
         phoneShowcase.addEventListener('mouseleave', function() {
             slideInterval = setInterval(nextSlide, 4000);
         });
+    }
+}
+
+// Contact Modal functionality
+function initializeContactModal() {
+    const contactLinks = document.querySelectorAll('.contact-link');
+    const modal = document.getElementById('contactModal');
+    const closeBtn = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    // Open modal
+    contactLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            openContactModal();
+        });
+    });
+
+    // Close modal
+    closeBtn.addEventListener('click', closeContactModal);
+    cancelBtn.addEventListener('click', closeContactModal);
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeContactModal();
+        }
+    });
+
+    // Close modal with ESC key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeContactModal();
+        }
+    });
+
+    // Form submission
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitContactForm();
+    });
+
+    function openContactModal() {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Focus on first input
+        setTimeout(() => {
+            document.getElementById('name').focus();
+        }, 300);
+    }
+
+    function closeContactModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        
+        // Reset form if success is showing
+        if (formSuccess.style.display !== 'none') {
+            setTimeout(() => {
+                formSuccess.style.display = 'none';
+                contactForm.style.display = 'block';
+                contactForm.reset();
+            }, 300);
+        }
+    }
+
+    async function submitContactForm() {
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        try {
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Prepare form data
+            const formData = new FormData(contactForm);
+            
+            // Add additional info
+            formData.append('_replyto', formData.get('email'));
+            formData.append('_subject', 'Nuevo mensaje de contacto desde Budgea');
+            
+            // Submit to Formspree
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                // Show success message
+                contactForm.style.display = 'none';
+                formSuccess.style.display = 'block';
+                
+                // Auto close after 3 seconds
+                setTimeout(() => {
+                    closeContactModal();
+                }, 3000);
+            } else {
+                throw new Error('Network response was not ok');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert(currentLang === 'es' ? 
+                'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.' :
+                'There was an error sending the message. Please try again.');
+        } finally {
+            // Reset button state
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }
     }
 } 
