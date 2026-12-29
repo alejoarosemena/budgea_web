@@ -16,9 +16,9 @@ Una página web moderna y bilingüe (español/inglés) para la aplicación móvi
 Budgea es una aplicación móvil que permite registrar gastos de manera inteligente usando IA:
 
 ### Funcionalidades Principales:
-- 🎙️ **Registro por Audio**: Transcripción automática con OpenAI Whisper
-- 📝 **Registro por Texto**: Procesamiento de lenguaje natural con GPT-4
-- 📷 **Registro por Recibo**: Análisis de imágenes con OpenAI Vision
+- 🎙️ **Registro por Audio**: Transcripción automática de voz
+- 📝 **Registro por Texto**: Procesamiento de lenguaje natural
+- 📷 **Registro por Recibo**: Análisis de imágenes
 
 ### Próximamente:
 - 📊 **Proyecciones Inteligentes**: Predicciones de gastos futuros
