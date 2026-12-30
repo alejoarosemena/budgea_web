@@ -1,319 +1,203 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Budgea - Tu Asistente Inteligente de Gastos</title>
-    <meta name="description" content="Registra tus gastos automáticamente con IA. Audio, texto o fotos - Budgea lo hace fácil y rápido.">
-    <link rel="icon" type="image/png" href="images/appstore_icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budgea: di en qué gastaste y queda anotado</title>
+<meta name="description" content="Anota tus gastos hablando, escribiendo o con una foto. Budgea te dice cuánto te queda por día y, en Ecuador, trae tus facturas del SRI.">
+<meta name="theme-color" content="#35d4bc">
+<meta property="og:title" content="Budgea: di en qué gastaste y queda anotado">
+<meta property="og:description" content="Anota tus gastos hablando, escribiendo o con una foto, y mira cuánto te queda por día.">
+<meta property="og:image" content="https://www.budgea-ai.com/images/appstore_icon.png">
+<meta property="og:url" content="https://www.budgea-ai.com/">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6745113271">
+<link rel="icon" type="image/png" href="images/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Gabarito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="images/appstore_icon.png" alt="Budgea Logo" class="logo-image">
-                <span class="logo-text">Budgea</span>
-            </div>
-            <div class="nav-menu">
-                <a href="#features" data-lang-key="nav.features">Funcionalidades</a>
-                <a href="#how-it-works" data-lang-key="nav.how-it-works">Cómo Funciona</a>
-                <a href="#future" data-lang-key="nav.future">Futuro</a>
-                <div class="language-switcher">
-                    <button class="lang-btn active" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                </div>
-            </div>
-        </div>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="camara" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="comida" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 10h4"/></symbol>
+  <symbol id="auto" viewBox="0 0 24 24"><path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M6 16v3M18 16v3"/></symbol>
+  <symbol id="cine" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/></symbol>
+  <symbol id="salud" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V4h6v3M12 10.5v6M9 13.5h6"/></symbol>
+  <symbol id="libro" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></symbol>
+  <symbol id="candado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="manzana" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.400 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.2-2.800.8-3.500.8s-1.900-.8-3.100-.8c-1.600 0-3 .9-3.900 2.300-1.700 2.900-.4 7.200 1.200 9.500.8 1.200 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.8 2.100-1.200 2.900-2.300c.9-1.300 1.300-2.600 1.300-2.700 0 0-2.800-1.100-2.800-3.900zM14.100 5.800c.6-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></symbol>
+</svg>
+
+<header class="portada">
+  <div class="ancho cabeza">
+    <a class="marca" href="index.html"><img src="images/icono.png" alt="" width="38" height="38">Budgea</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#puedo" data-en="Can I spend it?">¿Me alcanza?</a>
+      <a href="#sri" data-en="SRI invoices">Facturas del SRI</a>
+      <a href="#familia" data-en="Family">Familia</a>
+      <a href="#privacidad" data-en="Privacy">Tus datos</a>
+      <button class="idioma" type="button" aria-label="Read in English">EN</button>
     </nav>
+  </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title" data-lang-key="hero.title">
-                    Registra tus gastos con <span class="highlight">Inteligencia Artificial</span>
-                </h1>
-                <p class="hero-description" data-lang-key="hero.description">
-                    Solo habla, escribe o toma una foto de tu recibo. Budgea automáticamente categoriza y registra tus gastos usando IA avanzada.
-                </p>
-                <div class="hero-actions">
-                    <button class="btn-primary" data-lang-key="hero.download">
-                        <span class="material-icons">get_app</span>
-                        Descargar App
-                    </button>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="phone-showcase">
-                    <div class="phone-slider">
-                        <div class="phone-mockup active">
-                            <img src="images/record_screen.jpeg" alt="Pantalla de Registro Budgea" class="phone-screen-img">
-                        </div>
-                        <div class="phone-mockup">
-                            <img src="images/expenses_screen.png" alt="Pantalla de Gastos Budgea" class="phone-screen-img">
-                        </div>
-                    </div>
-                    <div class="phone-dots">
-                        <span class="dot active" data-slide="0"></span>
-                        <span class="dot" data-slide="1"></span>
-                    </div>
-                </div>
-            </div>
+  <div class="ancho dos" id="contenido">
+    <div>
+      <h1 data-en="Say it, and it’s written down.">Dilo y queda anotado.</h1>
+      <p class="grande" data-en="Tell Budgea what you spent, the way you’d tell a friend. It splits each expense, picks the category and tells you how much you have left per day. The app is in Spanish.">Cuéntale a Budgea en qué gastaste, como se lo dirías a un amigo. Separa cada gasto, le pone su categoría y te dice cuánto te queda por día.</p>
+      <div class="acciones">
+        <a class="boton" href="https://apps.apple.com/ec/app/budgea/id6745113271"><svg aria-hidden="true"><use href="#manzana"/></svg><span data-en="Download for iPhone">Descargar para iPhone</span></a>
+        <span data-en="Android is on its way">Android viene en camino</span>
+      </div>
+      <!-- Quitar cuando la 3.0 esté publicada en la App Store. -->
+      <p class="aviso" data-en="This is version 3.0, coming soon to the App Store.">Aquí ves la versión 3.0, que llega pronto a la App Store.</p>
+      <div class="frases">
+        <p data-en="Try an example:">Prueba con un ejemplo:</p>
+        <div>
+          <button class="frase" type="button" data-frase="almuerzo">«12 en almuerzo y 3 de taxi»</button>
+          <button class="frase" type="button" data-frase="cine">«Fui al cine, 9, y 6.50 en canguil»</button>
+          <button class="frase" type="button" data-frase="recibo" data-en="A photo of a receipt">Una foto del recibo</button>
         </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <h2 class="section-title" data-lang-key="features.title">Funcionalidades Principales</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <span class="material-icons">mic</span>
-                    </div>
-                    <h3 data-lang-key="features.audio.title">Registro por Audio</h3>
-                    <p data-lang-key="features.audio.description">
-                        Graba tu voz y automáticamente extraemos el monto, categoría y descripción.
-                    </p>
-                    <div class="feature-demo">
-                        <div class="demo-text">"Compré café por $5.50 en Starbucks"</div>
-                        <div class="demo-arrow">→</div>
-                        <div class="demo-result">
-                            <div>💰 $5.50</div>
-                            <div>🏪 Alimentos</div>
-                            <div>☕ Café</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <span class="material-icons">chat</span>
-                    </div>
-                    <h3 data-lang-key="features.text.title">Registro por Texto</h3>
-                    <p data-lang-key="features.text.description">
-                        Escribe naturalmente como en un chat. Nuestra IA entiende y categoriza automáticamente.
-                    </p>
-                    <div class="feature-demo">
-                        <div class="demo-text">"Pagué $25 de gasolina"</div>
-                        <div class="demo-arrow">→</div>
-                        <div class="demo-result">
-                            <div>💰 $25.00</div>
-                            <div>🚗 Transporte</div>
-                            <div>⛽ Gasolina</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <span class="material-icons">camera_alt</span>
-                    </div>
-                    <h3 data-lang-key="features.photo.title">Registro por Recibo</h3>
-                    <p data-lang-key="features.photo.description">
-                        Toma una foto de tu recibo y automáticamente extraemos todos los datos.
-                    </p>
-                    <div class="feature-demo">
-                        <div class="demo-text">📷 Foto del recibo</div>
-                        <div class="demo-arrow">→</div>
-                        <div class="demo-result">
-                            <div>💰 $45.60</div>
-                            <div>🛒 Compras</div>
-                            <div>🥗 Supermercado</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="how-it-works">
-        <div class="container">
-            <h2 class="section-title" data-lang-key="how-it-works.title">¿Cómo Funciona?</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3 data-lang-key="how-it-works.step1.title">Elige tu método</h3>
-                        <p data-lang-key="how-it-works.step1.description">Habla, escribe o toma una foto de tu gasto</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3 data-lang-key="how-it-works.step2.title">IA procesa automáticamente</h3>
-                        <p data-lang-key="how-it-works.step2.description">Nuestra IA extrae monto, categoría y detalles</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3 data-lang-key="how-it-works.step3.title">Confirma y guarda</h3>
-                        <p data-lang-key="how-it-works.step3.description">Revisa los datos y guarda tu gasto en segundos</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title" data-lang-key="testimonials.title">Lo Que Dicen Nuestros Usuarios</h2>
-            <div class="testimonials-content">
-                <div class="testimonials-image">
-                    <img src="images/people.webp" alt="Usuarios felices de Budgea" class="people-image">
-                </div>
-                <div class="testimonials-text">
-                    <div class="testimonial">
-                        <div class="quote-icon">"</div>
-                        <p data-lang-key="testimonials.quote1">
-                            "Budgea ha revolucionado la forma en que manejo mis gastos. Solo hablo y todo se registra automáticamente. ¡Increíble!"
-                        </p>
-                        <div class="testimonial-author">
-                            <strong>María González</strong>
-                            <span data-lang-key="testimonials.role1">Emprendedora</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Future Features Section -->
-    <section id="future" class="future">
-        <div class="container">
-            <h2 class="section-title" data-lang-key="future.title">Próximamente</h2>
-            <div class="future-grid">
-                <div class="future-card">
-                    <div class="future-icon">
-                        <span class="material-icons">trending_up</span>
-                    </div>
-                    <h3 data-lang-key="future.projections.title">Proyecciones Inteligentes</h3>
-                    <p data-lang-key="future.projections.description">
-                        Predicciones automáticas de tus gastos futuros basadas en tu historial y patrones de consumo.
-                    </p>
-                </div>
-                <div class="future-card">
-                    <div class="future-icon">
-                        <span class="material-icons">savings</span>
-                    </div>
-                    <h3 data-lang-key="future.savings.title">Recomendaciones de Ahorro</h3>
-                    <p data-lang-key="future.savings.description">
-                        IA personalizada que te ayuda a optimizar tus gastos y alcanzar tus metas financieras.
-                    </p>
-                </div>
-                <div class="future-card">
-                    <div class="future-icon">
-                        <span class="material-icons">flag</span>
-                    </div>
-                    <h3 data-lang-key="future.goals.title">Metas Personalizadas</h3>
-                    <p data-lang-key="future.goals.description">
-                        Define objetivos financieros y recibe estrategias personalizadas para alcanzarlos.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <h2 data-lang-key="cta.title">¿Listo para revolucionar tus finanzas?</h2>
-            <p data-lang-key="cta.description">
-                Únete a miles de usuarios que ya controlan sus gastos de forma inteligente
-            </p>
-            <div class="cta-buttons">
-                <button class="btn-primary large" data-lang-key="cta.download">
-                    <span class="material-icons">get_app</span>
-                    Descargar Gratis
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span class="material-icons">account_balance_wallet</span>
-                    <span>Budgea</span>
-                </div>
-                <div class="footer-links">
-                    <a href="privacy.html" data-lang-key="footer.privacy">Privacidad</a>
-                    <a href="terms.html" data-lang-key="footer.terms">Términos</a>
-                    <a href="#" class="contact-link" data-lang-key="footer.contact">Contacto</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p data-lang-key="footer.copyright">© 2024 Budgea. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Contact Modal -->
-    <div class="modal-overlay" id="contactModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 data-lang-key="contact.title">Contacto</h2>
-                <button class="modal-close" id="closeModal">
-                    <span class="material-icons">close</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p data-lang-key="contact.description">¿Tienes alguna pregunta o comentario? Nos encantaría escucharte.</p>
-                
-                <form id="contactForm" action="https://formspree.io/f/alejo@dayrep.com" method="POST">
-                    <div class="form-group">
-                        <label for="name" data-lang-key="contact.name">Nombre completo</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="email" data-lang-key="contact.email">Correo electrónico</label>
-                        <input type="email" id="email" name="_replyto" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="phone" data-lang-key="contact.phone">Número de celular</label>
-                        <input type="tel" id="phone" name="phone">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="message" data-lang-key="contact.message">Mensaje</label>
-                        <textarea id="message" name="message" rows="4" placeholder="¿En qué podemos ayudarte?" data-lang-key="contact.placeholder" required></textarea>
-                    </div>
-                    
-                    <!-- Formspree honeypot for spam protection -->
-                    <input type="hidden" name="_gotcha" style="display:none">
-                    <input type="hidden" name="_subject" value="Nuevo mensaje de contacto desde Budgea">
-                    
-                    <div class="form-actions">
-                        <button type="button" class="btn-secondary" id="cancelBtn" data-lang-key="contact.cancel">Cancelar</button>
-                        <button type="submit" class="btn-primary" data-lang-key="contact.send">
-                            <span class="material-icons">send</span>
-                            Enviar Mensaje
-                        </button>
-                    </div>
-                </form>
-                
-                <div class="form-success" id="formSuccess" style="display: none;">
-                    <div class="success-icon">
-                        <span class="material-icons">check_circle</span>
-                    </div>
-                    <h3 data-lang-key="contact.success.title">¡Mensaje enviado!</h3>
-                    <p data-lang-key="contact.success.message">Gracias por contactarnos. Te responderemos lo antes posible.</p>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="telefono" lang="es">
+      <div class="pantalla">
+        <div class="hora" aria-hidden="true"><span>9:41</span><i></i><b></b></div>
+        <div class="dicho" id="dicho"></div>
+        <ul class="filas" id="filas" aria-live="polite"></ul>
+        <div class="ficha">
+          <strong id="pordia"></strong>
+          <p id="total"></p>
+          <div class="barra"><i id="avance" style="width:64%"></i></div>
+        </div>
+        <p class="pie-tel">Ejemplo con datos inventados</p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="olas" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0a5fb8" d="M0 30C260 20 420 150 760 150s480-60 680-20v70H0z"/>
+    <path fill="#7fdc62" d="M0 84c240-4 400 86 720 88s520-40 720-8v36H0z"/>
+    <path fill="#ffd833" d="M0 130c220 0 380 50 700 54s560-20 740 2v14H0z"/>
+    <path fill="#fff" d="M0 164c240 4 420 28 720 30s560-8 720 0v6H0z"/>
+  </svg>
+</header>
+
+<main>
+  <section class="seccion" id="puedo">
+    <div class="ancho lado">
+      <div>
+        <h2 data-en="Ask before you buy.">Pregúntale antes de comprar.</h2>
+        <p class="grande" data-en="Set a monthly budget. Budgea sets aside what you pay every month and does the math on the rest: whether it fits, and what you’d have left per day.">Ponte un presupuesto al mes. Budgea aparta lo que pagas siempre y saca la cuenta con el resto: si te alcanza, y cuánto te quedaría por día.</p>
+        <p class="nota" data-en="Example: $200 left for 10 days.">Ejemplo: quedan $200 para 10 días.</p>
+      </div>
+      <div class="pregunta">
+        <label for="monto" data-en="Can I spend this?">¿Puedo gastar esto?</label>
+        <output id="cuanto" for="monto">$80</output>
+        <input id="monto" type="range" min="5" max="300" step="5" value="80">
+        <div class="respuesta" id="respuesta" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion sri" id="sri">
+    <div class="ancho lado">
+      <div>
+        <span class="solo" data-en="Ecuador only">Solo para Ecuador</span>
+        <h2 data-en="Your SRI invoices, without typing them.">Tus facturas del SRI, sin escribirlas.</h2>
+        <ol class="pasos">
+          <li><span data-en="<b>Sign in to the official SRI page</b> from the app, with your ID or RUC. You can use Face ID next time."><b>Entra a la página oficial del SRI</b> desde la app, con tu cédula o tu RUC. La próxima vez puedes entrar con Face ID.</span></li>
+          <li><span data-en="<b>Search for the month</b> you want."><b>Consulta el mes</b> que quieras.</span></li>
+          <li><span data-en="<b>Budgea writes them down</b> with the store, the products and the category. If you had already logged one, it doesn’t count it twice."><b>Budgea las anota</b> con su comercio, sus productos y su categoría. Si ya habías anotado una, no la cuenta dos veces.</span></li>
+        </ol>
+        <p class="nota" data-en="It also adds up what you can deduct from income tax, and prepares the summary for your accountant. It’s a guide, not your tax return. Budgea is not part of the SRI or affiliated with it.">También suma lo que puedes deducir del impuesto a la renta y arma el resumen para tu contador. Es una guía, no tu declaración. Budgea no es parte del SRI ni está afiliada a él.</p>
+      </div>
+      <div class="papel">
+        <h3><span data-en="Invoices">Facturas</span><span data-en="Example">Ejemplo</span></h3>
+        <ul class="filas">
+          <li class="fila" style="--c:#F8B4C4"><i><svg aria-hidden="true"><use href="#comida"/></svg></i><span>Supermercado<small>Arroz, leche y 9 más</small></span><b>$46.20</b></li>
+          <li class="fila" style="--c:#C4E5A8"><i><svg aria-hidden="true"><use href="#salud"/></svg></i><span>Farmacia<small>Vitamina C y 1 más</small></span><b>$18.40</b></li>
+          <li class="fila" style="--c:#A9DCD3"><i><svg aria-hidden="true"><use href="#libro"/></svg></i><span>Librería<small>Cuadernos y 3 más</small></span><b>$27.75</b></li>
+        </ul>
+        <div class="rebaja">
+          <p data-en="Deductible expenses">Gastos deducibles</p>
+          <strong>$92.35</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion casa" id="familia">
+    <div class="ancho lado">
+      <ul class="gente">
+        <li style="--c:#FCDE7C"><i>A</i><span>Ana<small data-en="Groceries">Supermercado</small></span><b>$46.20</b></li>
+        <li style="--c:#F7C9A0"><i>L</i><span>Luis<small data-en="Electricity bill">Planilla de la luz</small></span><b>$31.00</b></li>
+        <li class="privado"><i><svg aria-hidden="true"><use href="#candado"/></svg></i><span><span data-en="A birthday present">Un regalo de cumpleaños</span><small data-en="Just for me">Solo para mí</small></span></li>
+      </ul>
+      <div>
+        <h2 data-en="Household money, shared.">Las cuentas de la casa, entre todos.</h2>
+        <p class="grande" data-en="Everyone logs their own expenses and you see together how much is spent and how much is left this month. Anything you mark “Just for me” stays with you.">Cada quien anota lo suyo y ven juntos cuánto va y cuánto queda del mes. Lo que marques «Solo para mí» no lo ve nadie más.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="privacidad">
+    <div class="ancho datos">
+      <h2 data-en="Your money is your business.">Tu plata es asunto tuyo.</h2>
+      <dl>
+        <div><dt data-en="AI only if you allow it">La inteligencia artificial, solo con tu permiso</dt><dd data-en="Budgea uses Grok to understand what you say, write or photograph. It asks first, and you can turn it off and log expenses by hand.">Budgea usa Grok para entender lo que dices, escribes o fotografías. Te lo pregunta antes, y puedes apagarlo y anotar a mano.</dd></div>
+        <div><dt data-en="Your SRI password never reaches us">Tu clave del SRI no llega a nosotros</dt><dd data-en="It goes straight to the SRI. If you choose to remember it, it is encrypted on your phone only.">Va directo al SRI. Si pides recordarla, queda cifrada solo en tu teléfono.</dd></div>
+        <div><dt data-en="No ads, and we don’t sell your data">Sin anuncios y sin vender tus datos</dt><dd data-en="Read the details in our <a href='privacy.html'>privacy policy</a> (in Spanish).">Los detalles están en la <a href="privacy.html">política de privacidad</a>.</dd></div>
+        <div><dt data-en="You can leave whenever you want">Te puedes ir cuando quieras</dt><dd data-en="<a href='eliminar-cuenta.html'>Delete your account</a> and your expenses, invoices and budgets go with it."><a href="eliminar-cuenta.html">Elimina tu cuenta</a> y se borran tus gastos, facturas y presupuestos.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="seccion dudas">
+    <div class="ancho datos">
+      <h2 data-en="Good to know">Antes de empezar</h2>
+      <div>
+        <details><summary data-en="How much does it cost?">¿Cuánto cuesta?</summary><p data-en="Budgea is free to download from the App Store.">Budgea se descarga gratis en la App Store.</p></details>
+        <details><summary data-en="Is it available for Android?">¿Hay para Android?</summary><p data-en="Not yet. We’re preparing it for Google Play.">Todavía no. La estamos preparando para Google Play.</p></details>
+        <details><summary data-en="Do I have to connect my bank?">¿Tengo que conectar mi banco?</summary><p data-en="No. You log expenses by voice, text or photo, or bring in your invoices.">No. Anotas con tu voz, por escrito o con una foto, o traes tus facturas.</p></details>
+        <details><summary data-en="Can I use it outside Ecuador?">¿Sirve fuera de Ecuador?</summary><p data-en="Logging expenses, budgets and family sharing work anywhere, in dollars. SRI invoices and tax deductions are only for Ecuador.">Anotar gastos, el presupuesto y la familia funcionan en cualquier lugar, en dólares. Las facturas del SRI y los deducibles son solo para Ecuador.</p></details>
+        <details><summary data-en="What if it gets something wrong?">¿Y si entiende algo mal?</summary><p data-en="Tap the expense and correct it. You can change the amount, the category or the date, or delete it.">Toca el gasto y corrígelo. Puedes cambiar el monto, la categoría o la fecha, o borrarlo.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="ancho">
+      <h2 data-en="What did you spend on today?">¿En qué gastaste hoy?</h2>
+      <div class="acciones">
+        <a class="boton" href="https://apps.apple.com/ec/app/budgea/id6745113271"><svg aria-hidden="true"><use href="#manzana"/></svg><span data-en="Download for iPhone">Descargar para iPhone</span></a>
+      </div>
+    </div>
+    <svg class="olas" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0a5fb8" d="M0 30C260 20 420 150 760 150s480-60 680-20v70H0z"/>
+      <path fill="#7fdc62" d="M0 84c240-4 400 86 720 88s520-40 720-8v36H0z"/>
+      <path fill="#ffd833" d="M0 130c220 0 380 50 700 54s560-20 740 2v14H0z"/>
+      <path fill="#0e1716" d="M0 164c240 4 420 28 720 30s560-8 720 0v6H0z"/>
+    </svg>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p>© 2026 Budgea</p>
+    <nav aria-label="Pie de página">
+      <a href="privacy.html" data-en="Privacy">Privacidad</a>
+      <a href="terms.html" data-en="Terms">Términos</a>
+      <a href="eliminar-cuenta.html" data-en="Delete my account">Eliminar mi cuenta</a>
+      <a href="mailto:support@budgea-ai.com">support@budgea-ai.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js"></script>
 </body>
-</html> 
+</html>
